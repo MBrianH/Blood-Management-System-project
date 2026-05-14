@@ -1,0 +1,3 @@
+#!/usr/bin/env sh
+BASEDIR=$(dirname "$0")
+exec "$BASEDIR/.mvn/wrapper/maven-wrapper.jar" "$@"
