@@ -1,7 +1,9 @@
 services:
+
   postgres:
     image: postgres:15
     container_name: rbts_postgres
+    restart: unless-stopped
     environment:
       POSTGRES_DB: blood_management
       POSTGRES_USER: postgres
@@ -11,14 +13,18 @@ services:
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      test: ["CMD-SHELL", "pg_isready -U postgres -d blood_management"]
       interval: 10s
       timeout: 5s
-      retries: 5
+      retries: 10
+      start_period: 20s
 
   backend:
-    build: ./backend
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
     container_name: rbts_backend
+    restart: unless-stopped
     ports:
       - "8081:8080"
     environment:
@@ -26,15 +32,26 @@ services:
       SPRING_DATASOURCE_USERNAME: postgres
       SPRING_DATASOURCE_PASSWORD: admin
       SPRING_JPA_HIBERNATE_DDL_AUTO: update
+      SPRING_JPA_PROPERTIES_HIBERNATE_DIALECT: org.hibernate.dialect.PostgreSQLDialect
+      SPRING_JPA_SHOW_SQL: "false"
       JWT_SECRET: rbts-super-secret-key-blood-management-2026-secure
       JWT_EXPIRATION: 86400000
     depends_on:
       postgres:
         condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:8080/api/health || exit 1"]
+      interval: 15s
+      timeout: 10s
+      retries: 8
+      start_period: 60s
 
   frontend:
-    build: ./frontend
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
     container_name: rbts_frontend
+    restart: unless-stopped
     ports:
       - "80:80"
     depends_on:

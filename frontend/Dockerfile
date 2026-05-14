@@ -1,11 +1,19 @@
+# ── Stage 1: Build React app ─────────────────────────────────────────────────
 FROM node:20-alpine AS build
 WORKDIR /app
-COPY package*.json ./
-RUN npm install
+
+# Copy package files first so npm install layer is cached unless deps change
+COPY package.json package-lock.json ./
+RUN npm ci --silent
+
+# Copy source and build
 COPY . .
 RUN npm run build
 
-FROM nginx:alpine
+# ── Stage 2: Serve with Nginx ─────────────────────────────────────────────────
+FROM nginx:1.25-alpine
 COPY --from=build /app/dist /usr/share/nginx/html
 COPY nginx.conf /etc/nginx/conf.d/default.conf
+
 EXPOSE 80
+CMD ["nginx", "-g", "daemon off;"]
