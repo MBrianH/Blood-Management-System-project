@@ -14,14 +14,10 @@ public class CorsConfig {
             @Override
             public void addCorsMappings(CorsRegistry registry) {
                 registry.addMapping("/api/**")
-                    .allowedOrigins(
-                        "http://localhost:5173",  // Vite dev server
-                        "http://localhost:3000",  // alternative dev port
-                        "http://localhost:80",    // Docker nginx
-                        "http://localhost"        // Docker nginx without port
-                    )
+                    .allowedOriginPatterns("*")
                     .allowedMethods("GET", "POST", "PUT", "DELETE", "OPTIONS")
-                    .allowedHeaders("*");
+                    .allowedHeaders("*")
+                    .allowCredentials(false);
             }
         };
     }

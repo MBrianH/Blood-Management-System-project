@@ -8,10 +8,10 @@ button{cursor:pointer}
 a{color:inherit;text-decoration:none}
 
 /* ── Auth pages (login / register / forgot-password) ── */
-.auth-page{width:100%;height:100%;min-height:100vh;display:flex;overflow:hidden}
+.auth-page{position:fixed;inset:0;display:flex;overflow:hidden}
 .auth-left{flex:1;display:none;background-size:cover;background-position:center;position:relative;align-items:center;justify-content:center;flex-direction:column;color:#fff;padding:48px;text-align:center;flex-shrink:0}
-.auth-right{flex:1;background:#F9FAFB;display:flex;align-items:center;justify-content:center;padding:24px;overflow-y:auto;min-height:100vh}
-.auth-card{background:#fff;border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,0.15);padding:28px;width:100%;max-width:420px}
+.auth-right{flex:1;background:#F9FAFB;display:flex;align-items:center;justify-content:center;padding:24px;overflow-y:auto}
+.auth-card{background:#fff;border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,0.15);padding:28px;width:100%;max-width:420px;flex-shrink:0}
 @media(min-width:768px){.auth-left{display:flex!important}}
 
 /* ── App layout ── */
